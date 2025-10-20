@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - SkillLink{% endblock %}
+
+{% block content %}
+<div class="container chat-container">
+    <div class="chat-header">
+        <h2>{% if language == 'hi' %}अपना बायोडाटा बनाएं{% else %}Build Your Resume{% endif %}</h2>
+        <p>{% if language == 'hi' %}AI के साथ बात करें - टाइप करें या बोलें{% else %}Chat with AI - Type or Speak{% endif %}</p>
+    </div>
+    
+    <div class="chat-messages" id="chatMessages">
+        <div class="message ai-message">
+            <p>{% if language == 'hi' %}नमस्ते! मैं आपका बायोडाटा बनाने में मदद करूंगा। आप किस तरह का काम करते हैं?{% else %}Hello! I'll help you build your resume. What type of work do you do?{% endif %}</p>
+        </div>
+    </div>
+    
+    <div class="chat-input-container">
+        <button id="voiceBtn" class="voice-btn" onclick="toggleVoiceInput()">🎤</button>
+        <textarea id="userInput" placeholder="{% if language == 'hi' %}टाइप करें या बोलें...{% else %}Type or speak...{% endif %}" rows="2"></textarea>
+        <button class="send-btn" onclick="sendMessage()">{% if language == 'hi' %}भेजें{% else %}Send{% endif %}</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
